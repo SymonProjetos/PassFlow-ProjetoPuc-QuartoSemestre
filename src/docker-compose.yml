@@ -1,0 +1,26 @@
+# Arquivo unificado para subir todo o ecossistema PassFlow (Backend + Frontend):
+#
+# Comandos úteis na pasta src/:
+#   Subir e compilar tudo:       docker compose up --build
+#   Subir em segundo plano:      docker compose up -d --build
+#   Pausar contêineres (rápido): docker compose stop
+#   Religar contêineres:         docker compose start
+#   Parar e desmontar rede:      docker compose down
+#
+# Quem preferir rodar apenas o backend continua usando:
+#   cd src/backend && docker compose up --build
+
+include:
+  - ./backend/docker-compose.yml
+
+services:
+  frontend:
+    build:
+      context: ./frontend
+      args:
+        # Endereço do API Gateway acessado pelo navegador do usuário
+        NEXT_PUBLIC_API_URL: http://localhost:3000/api/v1
+    ports:
+      - "3100:3100"
+    depends_on:
+      - api-gateway

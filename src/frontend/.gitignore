@@ -1,0 +1,21 @@
+node_modules/
+.next/
+out/
+coverage/
+*.tsbuildinfo
+next-env.d.ts
+PlanImplementation/
+
+# Playwright (E2E) — ferramenta local, fora do git (suíte e artefatos gerados)
+/e2e/
+/playwright.config.ts
+/test-results/
+/playwright-report/
+/blob-report/
+/playwright/.cache/
+.last-run.json
+
+
+# variáveis locais (copie de .env.example)
+.env
+.env.local

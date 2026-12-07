@@ -1,0 +1,29 @@
+name: Backend CI
+
+on:
+  pull_request:
+    paths: ["src/backend/**", ".github/workflows/backend-ci.yml"]
+  push:
+    branches: [main]
+    paths: ["src/backend/**", ".github/workflows/backend-ci.yml"]
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: src/backend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: src/backend/package-lock.json
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run lint
+      - run: npm test
+      - run: npm run build
+      # Sobe o build real de cada serviço: pega erros que tsc e Jest não pegam
+      - run: npm run smoke

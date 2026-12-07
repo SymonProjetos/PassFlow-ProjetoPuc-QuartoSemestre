@@ -1,0 +1,30 @@
+.shell {
+  display: flex;
+  min-height: 100vh;
+  background-color: var(--pf-surface);
+}
+
+.main {
+  flex: 1;
+  min-width: 0;
+  margin-left: 260px;
+  padding: 36px 48px;
+}
+
+@media (max-width: 900px) {
+  .shell {
+    flex-direction: column;
+  }
+
+  .main {
+    margin-left: 0;
+    padding: 24px 20px;
+  }
+}
+
+@media print {
+  .main {
+    margin-left: 0;
+    padding: 0;
+  }
+}

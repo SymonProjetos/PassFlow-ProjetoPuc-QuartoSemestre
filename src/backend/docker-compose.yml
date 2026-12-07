@@ -1,0 +1,158 @@
+# OPCIONAL — caminho com Docker (ou Podman), sem precisar de Atlas nem CloudAMQP.
+# Passo a passo completo: README.md, seção "1.6 Caminho alternativo: Docker ou Podman".
+#
+#   Modo A — só banco e fila em contêiner, serviços com npm run dev:
+#     docker compose up -d mongo rabbitmq
+#     e no .env:  MONGO_URI=mongodb://localhost:27017
+#                 RABBITMQ_URL=amqp://passflow:passflow@localhost:5672
+#
+#   Modo B — tudo em contêiner (não usa o .env):
+#     docker compose up --build
+#
+#   Podman: troque "docker compose" por "podman compose".
+
+x-service-env: &service-env
+  MONGO_URI: mongodb://mongo:27017
+  RABBITMQ_URL: amqp://passflow:passflow@rabbitmq:5672
+  JWT_SECRET: ${JWT_SECRET:-troque-este-segredo}
+  JWT_EXPIRES_IN_SECONDS: ${JWT_EXPIRES_IN_SECONDS:-3600}
+  # Cookie de sessão do cliente web: o identity grava e o gateway lê, então as
+  # duas pontas precisam da mesma configuração (ver .env.example).
+  SESSION_COOKIE_NAME: ${SESSION_COOKIE_NAME:-passflow_session}
+  SESSION_COOKIE_SAMESITE: ${SESSION_COOKIE_SAMESITE:-lax}
+  SESSION_COOKIE_SECURE: ${SESSION_COOKIE_SECURE:-false}
+  SESSION_COOKIE_DOMAIN: ${SESSION_COOKIE_DOMAIN:-}
+
+x-service-deps: &service-deps
+  mongo:
+    condition: service_healthy
+  rabbitmq:
+    condition: service_healthy
+
+services:
+  mongo:
+    image: mongo:7
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo-data:/data/db
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping')"]
+      interval: 5s
+      retries: 10
+
+  rabbitmq:
+    image: rabbitmq:3.13-management-alpine
+    environment:
+      RABBITMQ_DEFAULT_USER: passflow
+      RABBITMQ_DEFAULT_PASS: passflow
+    ports:
+      - "5672:5672"
+      - "15672:15672" # painel: http://localhost:15672 (passflow / passflow)
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "ping"]
+      interval: 10s
+      retries: 10
+
+  api-gateway:
+    build:
+      context: .
+      args:
+        APP: api-gateway
+    ports:
+      - "3000:3000"
+    environment:
+      JWT_SECRET: ${JWT_SECRET:-troque-este-segredo}
+      GATEWAY_PORT: 3000
+      CORS_ORIGINS: http://localhost:3100,http://localhost:8081
+      IDENTITY_SERVICE_URL: http://identity-service:3001
+      CATALOG_SERVICE_URL: http://catalog-service:3002
+      INVENTORY_SERVICE_URL: http://inventory-service:3003
+      ORDERS_SERVICE_URL: http://orders-service:3004
+      TICKETS_SERVICE_URL: http://tickets-service:3005
+    depends_on:
+      - identity-service
+      - catalog-service
+      - inventory-service
+      - orders-service
+      - tickets-service
+
+  identity-service:
+    build:
+      context: .
+      args:
+        APP: identity-service
+    ports:
+      - "3001:3001" # Swagger: http://localhost:3001/docs
+    environment:
+      <<: *service-env
+      IDENTITY_PORT: 3001
+      PASSWORD_RESET_URL: ${PASSWORD_RESET_URL:-http://localhost:3100/reset-password}
+      EMAILJS_SERVICE_ID: ${EMAILJS_SERVICE_ID:-}
+      EMAILJS_TEMPLATE_ID: ${EMAILJS_TEMPLATE_ID:-}
+      EMAILJS_PUBLIC_KEY: ${EMAILJS_PUBLIC_KEY:-}
+      EMAILJS_PRIVATE_KEY: ${EMAILJS_PRIVATE_KEY:-}
+    depends_on: *service-deps
+
+  catalog-service:
+    build:
+      context: .
+      args:
+        APP: catalog-service
+    ports:
+      - "3002:3002" # Swagger: http://localhost:3002/docs
+    environment:
+      <<: *service-env
+      CATALOG_PORT: 3002
+    depends_on: *service-deps
+
+  inventory-service:
+    build:
+      context: .
+      args:
+        APP: inventory-service
+    ports:
+      - "3003:3003" # Swagger: http://localhost:3003/docs
+    environment:
+      <<: *service-env
+      INVENTORY_PORT: 3003
+      CATALOG_SERVICE_URL: http://catalog-service:3002
+      RESERVATION_TTL_SECONDS: ${RESERVATION_TTL_SECONDS:-2100}
+    depends_on: *service-deps
+
+  orders-service:
+    build:
+      context: .
+      args:
+        APP: orders-service
+    ports:
+      - "3004:3004" # Swagger: http://localhost:3004/docs
+    environment:
+      <<: *service-env
+      ORDERS_PORT: 3004
+      CATALOG_SERVICE_URL: http://catalog-service:3002
+      INVENTORY_SERVICE_URL: http://inventory-service:3003
+      TICKETS_SERVICE_URL: http://tickets-service:3005
+      PAYMENT_PROVIDER: ${PAYMENT_PROVIDER:-stripe}
+      STRIPE_SECRET_KEY: ${STRIPE_SECRET_KEY:-}
+      STRIPE_WEBHOOK_SECRET: ${STRIPE_WEBHOOK_SECRET:-}
+      PAYMENT_SUCCESS_URL: ${PAYMENT_SUCCESS_URL:-http://localhost:3100/payment/success}
+      PAYMENT_CANCEL_URL: ${PAYMENT_CANCEL_URL:-http://localhost:3100/payment/cancel}
+    depends_on: *service-deps
+
+  tickets-service:
+    build:
+      context: .
+      args:
+        APP: tickets-service
+    ports:
+      - "3005:3005" # Swagger: http://localhost:3005/docs
+    environment:
+      <<: *service-env
+      TICKETS_PORT: 3005
+      CATALOG_SERVICE_URL: http://catalog-service:3002
+      IDENTITY_SERVICE_URL: http://identity-service:3001
+    depends_on: *service-deps
+
+volumes:
+  mongo-data:

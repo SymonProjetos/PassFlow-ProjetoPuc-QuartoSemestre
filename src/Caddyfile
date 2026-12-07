@@ -1,0 +1,24 @@
+{$CADDY_ADDRESS::80} {
+	# Headers de segurança HTTP
+	header {
+		X-Content-Type-Options "nosniff"
+		X-Frame-Options "DENY"
+		Referrer-Policy "strict-origin-when-cross-origin"
+		-Server
+	}
+
+	# Limite de tamanho de payload (10 MB)
+	request_body {
+		max_size 10MB
+	}
+
+	# API Gateway (Backend)
+	handle /api/v1/* {
+		reverse_proxy api-gateway:3000
+	}
+
+	# Cliente Web (Next.js)
+	handle {
+		reverse_proxy frontend:3100
+	}
+}

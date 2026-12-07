@@ -1,0 +1,87 @@
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  height: var(--pf-control-height);
+  padding: 0 20px;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  border-radius: var(--pf-radius-sm);
+  border: 1px solid transparent;
+  cursor: pointer;
+}
+
+.primary {
+  background: var(--pf-ink);
+  color: #fff;
+}
+
+.primary:hover:not(:disabled) {
+  background: var(--pf-ink-soft);
+}
+
+.secondary {
+  background: var(--pf-surface);
+  color: var(--pf-ink);
+  border-color: var(--pf-border);
+}
+
+.secondary:hover:not(:disabled) {
+  background: var(--pf-surface-alt);
+}
+
+.accent {
+  background: var(--pf-accent);
+  color: var(--pf-accent-contrast);
+}
+
+.accent:hover:not(:disabled) {
+  background: var(--pf-accent-strong);
+}
+
+.danger {
+  background: var(--pf-surface);
+  color: var(--pf-danger);
+  border-color: var(--pf-danger);
+}
+.outline {
+  background: transparent;
+  color: var(--pf-ink);
+  border-color: var(--pf-border);
+}
+
+.outline:hover:not(:disabled) {
+  background: var(--pf-surface-alt);
+}
+.danger:hover:not(:disabled) {
+  background: var(--pf-danger-bg);
+}
+
+.button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.spinner {
+  width: 16px;
+  height: 16px;
+  border: 2px solid currentColor;
+  border-top-color: transparent;
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spinner {
+    animation-duration: 2s;
+  }
+}

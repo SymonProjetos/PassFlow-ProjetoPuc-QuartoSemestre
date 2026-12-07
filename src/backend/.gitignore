@@ -1,0 +1,16 @@
+node_modules/
+PlanImplementation/
+dist/
+coverage/
+.env
+*.log
+aprovar-pagamento.js
+
+# Playwright (E2E de API) — ferramenta local, fora do git (suíte e artefatos gerados)
+/e2e/
+/playwright.config.ts
+/test-results/
+/playwright-report/
+/blob-report/
+/playwright/.cache/
+.last-run.json

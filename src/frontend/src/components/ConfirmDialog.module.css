@@ -1,0 +1,96 @@
+.dialog {
+  width: 100%;
+  max-width: min(500px, calc(100vw - 32px));
+  margin: auto;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: var(--pf-ink);
+}
+
+.dialog::backdrop {
+  background: color-mix(in srgb, var(--pf-ink) 52%, transparent);
+}
+
+.panel {
+  display: grid;
+  gap: 16px;
+  padding: clamp(20px, 4vw, 28px);
+  background: var(--pf-surface);
+  border: 1px solid var(--pf-border);
+  border-radius: var(--pf-radius-lg);
+  box-shadow: var(--pf-shadow-card);
+}
+
+.header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.title {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--pf-ink);
+}
+
+.closeButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 1px solid var(--pf-border);
+  border-radius: var(--pf-radius-sm);
+  background: var(--pf-surface);
+  color: var(--pf-muted);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.closeButton:hover:not(:disabled) {
+  background: var(--pf-surface-alt);
+  color: var(--pf-ink);
+}
+
+.closeButton:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.description {
+  display: grid;
+  gap: 10px;
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--pf-ink-soft);
+}
+
+.description p {
+  margin: 0;
+}
+
+.description ul {
+  margin: 0;
+  padding-left: 18px;
+  display: grid;
+  gap: 6px;
+}
+
+.actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 4px;
+}
+
+@media (max-width: 480px) {
+  .actions {
+    grid-template-columns: 1fr;
+  }
+}
+

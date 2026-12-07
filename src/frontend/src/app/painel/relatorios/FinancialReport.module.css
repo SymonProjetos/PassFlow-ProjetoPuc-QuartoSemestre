@@ -1,0 +1,515 @@
+.page {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 0 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.heading {
+  margin: 0 0 6px;
+  color: var(--pf-ink);
+  font-size: clamp(24px, 2.4vw, 28px);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+}
+
+.lead {
+  margin: 0;
+  color: var(--pf-ink-soft);
+  font-size: 15px;
+  line-height: 1.45;
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.filtersGroup {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 16px;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.filterField {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.filterLabel {
+  color: var(--pf-ink-soft);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.dateRangeRow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.filterField input,
+.filterField select {
+  height: 44px;
+  min-width: 0;
+  padding: 0 12px;
+  border: 1px solid var(--pf-ink);
+  border-radius: 10px;
+  background: var(--pf-surface);
+  color: var(--pf-ink);
+  font: inherit;
+  font-size: 14px;
+}
+
+.dateRangeRow input {
+  width: 156px;
+}
+
+.eventFilter {
+  flex: 1 1 240px;
+  max-width: 340px;
+}
+
+.eventFilter select {
+  width: 100%;
+}
+
+.exportActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+.exportButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 44px;
+  padding: 0 18px;
+  border: 1px solid var(--pf-ink);
+  border-radius: 10px;
+  background: var(--pf-surface);
+  color: var(--pf-ink);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.15s;
+}
+
+.exportButton:hover:not(:disabled) {
+  background: var(--pf-surface-alt);
+}
+
+.exportButton:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.primaryExport {
+  border-color: var(--pf-ink);
+  background: var(--pf-ink);
+  color: var(--pf-surface);
+}
+
+.primaryExport:hover:not(:disabled) {
+  border-color: var(--pf-ink-soft);
+  background: var(--pf-ink-soft);
+}
+
+.statusText {
+  margin: 12px 0;
+  color: var(--pf-muted);
+  font-size: 14px;
+}
+
+.kpiGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 28px;
+}
+
+.kpiItem {
+  min-width: 0;
+}
+
+.kpiLabel,
+.kpiValue,
+.kpiHelper {
+  margin: 0;
+}
+
+.kpiLabel {
+  color: var(--pf-ink-soft);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.kpiLabelSub {
+  color: var(--pf-muted);
+  font-size: 13px;
+  font-weight: 400;
+}
+
+.kpiValue {
+  margin-top: 6px;
+  color: var(--pf-ink);
+  font-size: clamp(21px, 2vw, 24px);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.kpiValueSub {
+  color: var(--pf-muted);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.kpiHelper {
+  margin-top: 4px;
+  color: var(--pf-muted);
+  font-size: 12px;
+}
+
+.analyticsGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 48px;
+  align-items: start;
+}
+
+.analyticsSection {
+  min-width: 0;
+}
+
+.sectionTitle {
+  margin: 0 0 20px;
+  color: var(--pf-ink);
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.emptyText {
+  margin: 0;
+  color: var(--pf-muted);
+  font-size: 13px;
+}
+
+.methodList {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.methodRow {
+  display: grid;
+  grid-template-columns: 136px minmax(0, 1fr) 44px;
+  align-items: center;
+  gap: 16px;
+}
+
+.methodName {
+  color: var(--pf-ink);
+  font-size: 14px;
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.methodBarArea {
+  width: 100%;
+  height: 18px;
+  display: flex;
+  align-items: center;
+}
+
+.methodBarFill {
+  display: block;
+  height: 16px;
+  min-width: 2px;
+  background: var(--pf-ink);
+  border-radius: 2px;
+}
+
+.methodPercent {
+  text-align: right;
+  color: var(--pf-ink);
+  font-size: 14px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.sectorList {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sectorItem {
+  min-width: 0;
+}
+
+.sectorTopline,
+.sectorMeta {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.sectorTopline {
+  margin-bottom: 6px;
+  color: var(--pf-ink);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.sectorTopline span,
+.sectorMeta span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sectorTopline strong {
+  flex: 0 0 auto;
+  color: var(--pf-ink);
+  font-size: 14px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.barTrack {
+  width: 100%;
+  height: 12px;
+  overflow: hidden;
+  background: var(--pf-surface-alt);
+  border-radius: 2px;
+}
+
+.barFill {
+  display: block;
+  height: 100%;
+  background: var(--pf-ink);
+}
+
+.sectorMeta {
+  margin-top: 5px;
+  color: var(--pf-muted);
+  font-size: 12px;
+}
+
+.tableSection {
+  min-width: 0;
+}
+
+.tableHeading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 14px;
+}
+
+.tableHeading h2 {
+  margin: 0;
+  color: var(--pf-ink);
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.tableHeading span {
+  color: var(--pf-muted);
+  font-size: 13px;
+}
+
+.tableWrapper {
+  overflow-x: auto;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.table thead {
+  background: var(--pf-ink);
+  color: var(--pf-surface);
+}
+
+.table thead th {
+  height: 46px;
+  padding: 12px 16px;
+  color: var(--pf-surface);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  text-align: left;
+}
+
+.table tbody td {
+  padding: 18px 16px;
+  border-bottom: 1px solid var(--pf-surface-alt);
+  color: var(--pf-ink);
+}
+
+.table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.dateCol {
+  color: var(--pf-muted) !important;
+}
+
+.eventCol {
+  font-weight: 700;
+  color: var(--pf-ink);
+}
+
+.mutedInline {
+  color: var(--pf-muted);
+  font-weight: 400;
+}
+
+.netRevenueCol {
+  font-weight: 700;
+  color: var(--pf-ink);
+}
+
+.table tfoot tr {
+  border-top: 1.5px solid var(--pf-border);
+}
+
+.table tfoot th,
+.table tfoot td {
+  padding: 18px 16px;
+  color: var(--pf-ink);
+  font-size: 14px;
+  font-weight: 700;
+  text-align: left;
+}
+
+.numericCol {
+  text-align: right !important;
+  font-variant-numeric: tabular-nums;
+}
+
+.tableWrapper > .emptyText {
+  padding: 20px 0;
+}
+
+@media (max-width: 1080px) {
+  .kpiGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+  }
+
+  .analyticsGrid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 32px;
+  }
+}
+
+@media (max-width: 720px) {
+  .filters {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .filtersGroup {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .dateRangeRow {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .dateRangeRow input {
+    width: 100%;
+  }
+
+  .eventFilter {
+    max-width: none;
+  }
+
+  .exportActions {
+    justify-content: flex-start;
+  }
+}
+
+@media (max-width: 480px) {
+  .kpiGrid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+
+  .dateRangeRow {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .methodRow {
+    grid-template-columns: 112px minmax(0, 1fr) 38px;
+    gap: 10px;
+  }
+
+  .tableHeading {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+  }
+}
+
+@media print {
+  .page {
+    max-width: none;
+    padding: 0;
+    gap: 24px;
+  }
+
+  .filters {
+    display: none;
+  }
+
+  .analyticsSection,
+  .tableSection {
+    break-inside: avoid;
+  }
+}

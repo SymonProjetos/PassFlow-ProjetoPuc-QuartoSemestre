@@ -1,0 +1,374 @@
+.page {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 0 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 36px;
+}
+
+.header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.heading {
+  margin: 0 0 6px;
+  color: var(--pf-ink);
+  font-size: clamp(24px, 2.4vw, 28px);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+}
+
+.lead {
+  margin: 0;
+  color: var(--pf-ink-soft);
+  font-size: 15px;
+  line-height: 1.45;
+}
+
+.statusText {
+  margin: 12px 0;
+  color: var(--pf-muted);
+  font-size: 14px;
+}
+
+.retryButton {
+  align-self: flex-start;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--pf-ink);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.kpiGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 28px;
+}
+
+.kpiCard {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  min-width: 0;
+  padding: 4px 0;
+}
+
+.kpiIcon {
+  display: inline-flex;
+  flex: 0 0 28px;
+  width: 28px;
+  height: 28px;
+  margin-top: 8px;
+  align-items: center;
+  justify-content: center;
+  color: var(--pf-ink);
+  font-size: 22px;
+}
+
+.kpiIconTicket {
+  transform: rotate(-30deg);
+}
+
+.kpiContent {
+  min-width: 0;
+}
+
+.kpiLabel,
+.kpiValue,
+.kpiHelper {
+  margin: 0;
+}
+
+.kpiLabel {
+  overflow: hidden;
+  color: var(--pf-ink-soft);
+  font-size: 13px;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.kpiValue {
+  margin: 4px 0;
+  color: var(--pf-ink);
+  font-size: clamp(22px, 2.2vw, 26px);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  font-variant-numeric: tabular-nums;
+}
+
+.kpiHelper {
+  overflow: hidden;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.35;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.helperPositive {
+  color: var(--pf-accent-strong);
+}
+
+.helperNegative {
+  color: var(--pf-danger);
+}
+
+.helperMuted {
+  color: var(--pf-ink-soft);
+}
+
+.helperWarning {
+  color: var(--pf-warning);
+}
+
+.sectionCard {
+  min-width: 0;
+}
+
+.sectionHeading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.sectionTitle {
+  margin: 0;
+  color: var(--pf-ink);
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.periodSelector {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 8px;
+}
+
+.periodButton {
+  padding: 6px 12px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--pf-muted);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.25;
+  cursor: pointer;
+  transition: background-color 0.15s, color 0.15s;
+}
+
+.periodButton:hover {
+  background: var(--pf-surface-alt);
+  color: var(--pf-ink);
+}
+
+.periodButtonActive,
+.periodButtonActive:hover {
+  background: var(--pf-surface-alt);
+  color: var(--pf-ink);
+  font-weight: 700;
+}
+
+.tableCard {
+  min-width: 0;
+}
+
+.tableWrapper {
+  overflow-x: auto;
+}
+
+.table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+.table thead th {
+  height: 46px;
+  padding: 12px 20px;
+  background: var(--pf-ink);
+  color: var(--pf-surface);
+  font-size: 13px;
+  font-weight: 700;
+  text-align: left;
+  border: 0;
+}
+
+.table thead th:first-child {
+  border-top-left-radius: 10px;
+}
+
+.table thead th:last-child {
+  border-top-right-radius: 10px;
+}
+
+.table tbody td {
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--pf-surface-alt);
+  color: var(--pf-ink);
+  vertical-align: middle;
+}
+
+.table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.eventCell {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 240px;
+}
+
+.eventThumbnail {
+  display: grid;
+  flex: 0 0 40px;
+  width: 40px;
+  height: 40px;
+  place-items: center;
+  overflow: hidden;
+  border-radius: 8px;
+  background-color: var(--pf-ink);
+  background-position: center;
+  background-size: cover;
+  color: var(--pf-accent-soft);
+  font-size: 16px;
+}
+
+.eventLink {
+  overflow: hidden;
+  color: var(--pf-ink);
+  font-weight: 700;
+  text-overflow: ellipsis;
+  text-decoration: none;
+}
+
+.eventLink:hover {
+  text-decoration: underline;
+}
+
+.dateCol {
+  color: var(--pf-ink-soft);
+}
+
+.numericCol {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.centerCol {
+  text-align: center !important;
+}
+
+.statusBadge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 26px;
+  padding: 4px 16px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.statusActive {
+  background: var(--pf-accent-soft);
+  color: var(--pf-accent-strong);
+}
+
+.statusPending {
+  background: var(--pf-accent-soft);
+  color: var(--pf-ink);
+}
+
+.statusFinished {
+  background: color-mix(in srgb, var(--pf-ink) 10%, var(--pf-surface));
+  color: var(--pf-ink);
+}
+
+.statusCancelled {
+  background: var(--pf-danger-bg);
+  color: var(--pf-danger);
+}
+
+.statusUnknown {
+  background: var(--pf-surface-alt);
+  color: var(--pf-muted);
+}
+
+.emptyCard {
+  padding: 36px;
+  border: 1px solid var(--pf-border);
+  border-radius: var(--pf-radius-md);
+  background: var(--pf-surface);
+  text-align: center;
+}
+
+.emptyCard h2 {
+  margin: 0 0 6px;
+  font-size: 18px;
+}
+
+.emptyCard p {
+  margin: 0 0 16px;
+  color: var(--pf-muted);
+}
+
+.emptyCard a {
+  font-weight: 700;
+}
+
+@media (max-width: 1080px) {
+  .kpiGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+  }
+}
+
+@media (max-width: 560px) {
+  .page {
+    gap: 28px;
+  }
+
+  .kpiGrid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+
+  .sectionHeading {
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+  }
+
+  .table thead th,
+  .table tbody td {
+    padding: 12px 14px;
+  }
+}
+
+@media print {
+  .sectionCard,
+  .tableCard {
+    break-inside: avoid;
+  }
+}

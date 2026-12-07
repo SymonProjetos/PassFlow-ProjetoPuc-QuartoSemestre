@@ -1,0 +1,295 @@
+.page {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: clamp(24px, 5vw, 48px) clamp(16px, 5vw, 32px) 64px;
+}
+
+.heading {
+  margin: 0 0 4px;
+  font-size: clamp(26px, 3.2vw, 32px);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.lead {
+  margin: 0 0 28px;
+  font-size: 15px;
+  color: var(--pf-muted);
+}
+
+.card {
+  margin-bottom: 20px;
+  padding: clamp(20px, 4vw, 32px);
+  background: var(--pf-surface);
+  border: 1px solid var(--pf-border);
+  border-radius: var(--pf-radius-lg);
+  box-shadow: var(--pf-shadow-card);
+}
+
+.cardHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.cardTitle {
+  margin: 0 0 4px;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.cardText {
+  margin: 0 0 20px;
+  font-size: 14px;
+  color: var(--pf-muted);
+}
+
+/* Perfil da Empresa: dois campos por linha, uma coluna no celular. */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0 20px;
+}
+
+@media (max-width: 560px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Gestão de Equipe */
+.empty {
+  margin: 0;
+  padding: 20px;
+  text-align: center;
+  font-size: 14px;
+  color: var(--pf-muted);
+  background: var(--pf-surface-alt);
+  border-radius: var(--pf-radius-md);
+}
+
+.team {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+
+.teamRow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  background: var(--pf-surface-alt);
+  border-radius: var(--pf-radius-md);
+}
+
+.teamPerson {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+  flex: 1;
+}
+
+.teamPerson strong {
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.teamPerson span {
+  font-size: 13px;
+  color: var(--pf-muted);
+  word-break: break-word;
+}
+
+.badge {
+  flex-shrink: 0;
+  padding: 4px 10px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--pf-ink-soft);
+  background: var(--pf-surface);
+  border: 1px solid var(--pf-border);
+  border-radius: 999px;
+}
+
+.removeButton {
+  flex-shrink: 0;
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--pf-danger);
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.removeButton:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 480px) {
+  .teamRow {
+    flex-wrap: wrap;
+  }
+  /* Nome e e-mail ocupam a linha inteira; o cargo (que pode ser longo, como
+     "Administrador da Organização") e o botão Remover descem para a linha
+     seguinte, em vez de sobrepor o nome. */
+  .teamPerson {
+    flex-basis: 100%;
+  }
+}
+
+.summary {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 16px;
+  margin-bottom: 20px;
+  padding: 16px;
+  background: var(--pf-surface-alt);
+  border-radius: var(--pf-radius-md);
+}
+
+.summaryLabel {
+  margin: 0;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--pf-muted);
+}
+
+.summaryValue {
+  margin: 2px 0 0;
+  font-size: 15px;
+  font-weight: 500;
+  word-break: break-word;
+}
+
+.actions {
+  display: flex;
+  gap: 12px;
+}
+
+.actions > * {
+  flex: 1;
+}
+
+.danger {
+  border-color: rgba(180, 35, 24, 0.35);
+}
+
+.dangerTitle {
+  color: var(--pf-danger);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.dangerSubtitle {
+  margin: 0 0 8px;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+/* Layout "Meu Perfil" (cliente): conteúdo + coluna lateral de atenção. */
+.pageWide {
+  max-width: 1000px;
+}
+
+.profileLayout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 320px;
+  gap: 20px;
+  align-items: start;
+}
+
+.profileMain {
+  display: grid;
+  gap: 20px;
+  min-width: 0;
+}
+
+.aside {
+  margin-bottom: 0;
+}
+
+@media (max-width: 860px) {
+  .profileLayout {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Campos somente leitura (e-mail com "Alterar", CPF com cadeado). */
+.readonly {
+  margin-bottom: 4px;
+}
+
+.readonlyHead {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 6px;
+}
+
+.readonlyLabel {
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.alterarLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--pf-ink);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.alterarLink:hover {
+  text-decoration: underline;
+}
+
+.lock {
+  color: var(--pf-muted);
+  font-size: 13px;
+}
+
+.readonlyBox {
+  display: flex;
+  align-items: center;
+  min-height: var(--pf-control-height);
+  padding: 0 14px;
+  background: var(--pf-surface-alt);
+  border: 1px solid var(--pf-border);
+  border-radius: var(--pf-radius-md);
+  color: var(--pf-ink-soft);
+  font-size: 15px;
+  word-break: break-word;
+}
+
+.confirmBox {
+  margin-bottom: 16px;
+  padding: 16px;
+  background: var(--pf-danger-bg);
+  border-radius: var(--pf-radius-md);
+  font-size: 14px;
+}
+
+.confirmBox ul {
+  margin: 8px 0 0;
+  padding-left: 20px;
+}
+
+@media (max-width: 520px) {
+  .actions {
+    flex-direction: column;
+  }
+}

@@ -1,0 +1,13 @@
+schema: "classroom50/repo-config/v1"
+classroom: "pmv-ads-2026-2-e4-proj-infra-t5"
+assignment: "pmv-ads-2026-2-e4-proj-infra-t5"
+secret: "m3bscbhq"
+owner:
+  username: "SymonSL7"
+  id: 175975678
+  accepted_at: "2026-08-21T21:36:57Z"
+source:
+  owner: "ICEI-PUC-Minas-PMV-ADS"
+  owner_id: 80099293
+  repo: "DistApplicationProject-Template"
+  branch: "main"

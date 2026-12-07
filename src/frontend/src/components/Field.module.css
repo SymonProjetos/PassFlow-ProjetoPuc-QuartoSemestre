@@ -1,0 +1,85 @@
+.field {
+  display: block;
+  margin-bottom: 16px;
+}
+
+.label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.control {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.input {
+  width: 100%;
+  height: var(--pf-control-height);
+  padding: 0 14px;
+  font: inherit;
+  font-size: 15px;
+  color: var(--pf-ink);
+  background: var(--pf-surface);
+  border: 1px solid var(--pf-border);
+  border-radius: var(--pf-radius-sm);
+}
+
+.input::placeholder {
+  color: var(--pf-placeholder);
+}
+
+.input:focus {
+  outline: none;
+  border-color: var(--pf-ink);
+  box-shadow: 0 0 0 3px rgba(10, 10, 10, 0.08);
+}
+
+.input:disabled {
+  background: var(--pf-surface-alt);
+  color: var(--pf-muted);
+}
+
+.hasToggle {
+  padding-right: 48px;
+}
+
+/* Botão "mostrar/ocultar senha" dentro do campo. */
+.toggle {
+  position: absolute;
+  right: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  font-size: 18px;
+  color: var(--pf-muted);
+  background: none;
+  border: 0;
+  border-radius: var(--pf-radius-sm);
+  cursor: pointer;
+}
+
+.toggle:hover {
+  color: var(--pf-ink);
+}
+
+.invalid {
+  border-color: var(--pf-danger);
+}
+
+.error {
+  margin: 6px 0 0;
+  font-size: 13px;
+  color: var(--pf-danger);
+}
+
+.hint {
+  margin: 6px 0 0;
+  font-size: 13px;
+  color: var(--pf-muted);
+}

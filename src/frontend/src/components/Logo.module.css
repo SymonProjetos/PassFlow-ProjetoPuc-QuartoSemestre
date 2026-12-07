@@ -1,0 +1,16 @@
+.logo {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+}
+
+/* A altura comanda o tamanho; a largura acompanha a proporção da marca. */
+.image {
+  height: 32px;
+  width: auto;
+  display: block;
+}
+
+.small .image {
+  height: 26px;
+}

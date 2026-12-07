@@ -1,0 +1,228 @@
+.page {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: clamp(24px, 5vw, 48px) clamp(16px, 5vw, 32px) 64px;
+}
+
+.breadcrumb {
+    margin-bottom: 16px;
+}
+
+.backLink {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--pf-muted);
+    text-decoration: none;
+}
+
+.backLink:hover {
+    color: var(--pf-ink);
+    text-decoration: underline;
+}
+
+.header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.heading {
+    margin: 0 0 4px;
+    font-size: clamp(24px, 3vw, 32px);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+}
+
+.lead {
+    margin: 0;
+    font-size: 15px;
+    color: var(--pf-muted);
+}
+
+.refreshBox {
+    min-width: 140px;
+}
+
+.statusText {
+    margin: 24px 0;
+    font-size: 15px;
+    color: var(--pf-muted);
+}
+
+.alertBox {
+    margin-bottom: 20px;
+}
+
+.contentGrid {
+    display: grid;
+    grid-template-columns: 1fr 320px;
+    gap: 24px;
+    align-items: start;
+}
+
+.infoCard {
+    padding: clamp(20px, 4vw, 28px);
+    background: var(--pf-surface);
+    border: 1px solid var(--pf-border);
+    border-radius: var(--pf-radius-lg);
+    box-shadow: var(--pf-shadow-card);
+}
+
+.cardHeader {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding-bottom: 16px;
+    margin-bottom: 16px;
+    border-bottom: 1px solid var(--pf-border);
+}
+
+.cardTitle {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 700;
+}
+
+.badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+.badgeValid {
+    background: var(--pf-accent-soft);
+    color: var(--pf-ink);
+    border: 1px solid var(--pf-accent);
+}
+
+.badgeUsed {
+    background: var(--pf-surface-alt);
+    color: var(--pf-muted);
+}
+
+.badgeCancelled {
+    background: var(--pf-danger-bg);
+    color: var(--pf-danger);
+}
+
+.metaList {
+    display: grid;
+    gap: 14px;
+    margin: 0;
+}
+
+.metaItem {
+    display: grid;
+    gap: 2px;
+}
+
+.metaLabel {
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--pf-muted);
+}
+
+.metaValue {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--pf-ink);
+    word-break: break-word;
+}
+
+.transferSection {
+    margin-top: 22px;
+    padding-top: 20px;
+    border-top: 1px solid var(--pf-border);
+    display: grid;
+    gap: 12px;
+}
+
+.transferTitle {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--pf-ink);
+}
+
+.transferText {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--pf-muted);
+}
+
+.qrColumn {
+    width: 100%;
+}
+
+.statusNotice {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 10px;
+    padding: 28px 20px;
+    border-radius: var(--pf-radius-lg);
+    border: 1px solid var(--pf-border);
+    box-shadow: var(--pf-shadow-card);
+}
+
+.statusNoticeUsed {
+    background: var(--pf-surface-alt);
+    color: var(--pf-ink-soft);
+}
+
+.statusNoticeCancelled {
+    background: var(--pf-danger-bg);
+    border-color: var(--pf-danger);
+    color: var(--pf-danger);
+}
+
+.statusIcon {
+    font-size: 36px;
+    line-height: 1;
+}
+
+.statusTitle {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 700;
+}
+
+.statusDescription {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+@media (max-width: 720px) {
+    .header {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .refreshBox {
+        width: 100%;
+    }
+
+    .contentGrid {
+        grid-template-columns: 1fr;
+    }
+
+    .qrColumn {
+        order: -1;
+    }
+}

@@ -1,0 +1,146 @@
+.dialog {
+  width: 100%;
+  max-width: min(520px, calc(100vw - 32px));
+  margin: auto;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: var(--pf-ink);
+}
+
+.dialog::backdrop {
+  background: color-mix(in srgb, var(--pf-ink) 52%, transparent);
+}
+
+.panel {
+  padding: clamp(20px, 4vw, 28px);
+  background: var(--pf-surface);
+  border: 1px solid var(--pf-border);
+  border-radius: var(--pf-radius-lg);
+  box-shadow: var(--pf-shadow-card);
+}
+
+.header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.title {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.closeButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 1px solid var(--pf-border);
+  border-radius: var(--pf-radius-sm);
+  background: var(--pf-surface);
+  color: var(--pf-muted);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.closeButton:hover:not(:disabled) {
+  background: var(--pf-surface-alt);
+  color: var(--pf-ink);
+}
+
+.closeButton:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+/* Estado de sucesso — espelha o modal "Membro Adicionado!" do wireframe. */
+.success {
+  display: grid;
+  justify-items: center;
+  text-align: center;
+  gap: 12px;
+}
+
+.successIcon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 999px;
+  background: var(--pf-success-bg);
+  color: var(--pf-success);
+  font-size: 26px;
+}
+
+.successTitle {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.successText {
+  margin: 0;
+  font-size: 14px;
+  color: var(--pf-muted);
+  max-width: 42ch;
+}
+
+.credentials {
+  width: 100%;
+  margin: 4px 0 8px;
+  display: grid;
+  gap: 10px;
+  padding: 16px;
+  text-align: left;
+  background: var(--pf-surface-alt);
+  border-radius: var(--pf-radius-md);
+}
+
+.credentials div {
+  display: grid;
+  gap: 2px;
+}
+
+.credentials dt {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--pf-muted);
+}
+
+.credentials dd {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 500;
+  word-break: break-word;
+}
+
+.password {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  letter-spacing: 0.02em;
+}
+
+.success button {
+  width: 100%;
+}
+
+@media (max-width: 480px) {
+  .actions {
+    grid-template-columns: 1fr;
+  }
+}

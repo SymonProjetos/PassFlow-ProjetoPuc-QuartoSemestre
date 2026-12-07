@@ -1,0 +1,70 @@
+.page {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: clamp(24px, 5vw, 48px) clamp(16px, 5vw, 32px) 64px;
+}
+
+.heading {
+  margin: 0 0 4px;
+  color: var(--pf-ink);
+  font-size: clamp(26px, 3.2vw, 32px);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.lead {
+  margin: 0 0 28px;
+  font-size: 15px;
+  color: var(--pf-muted);
+}
+
+.card {
+  padding: clamp(20px, 4vw, 32px);
+  background: var(--pf-surface);
+  border: 1px solid var(--pf-border);
+  border-radius: var(--pf-radius-lg);
+  box-shadow: var(--pf-shadow-card);
+}
+
+.card + .card {
+  margin-top: 20px;
+}
+
+.sectionTitle {
+  margin: 0 0 16px;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--pf-ink);
+}
+
+.list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.list li + li {
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid var(--pf-border);
+}
+
+.term {
+  margin: 0;
+  color: var(--pf-ink);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.detail {
+  margin: 2px 0 0;
+  font-size: 14px;
+  color: var(--pf-muted);
+}
+
+.detail a {
+  color: var(--pf-ink);
+  font-weight: 700;
+  text-decoration-color: var(--pf-accent);
+  text-underline-offset: 3px;
+}

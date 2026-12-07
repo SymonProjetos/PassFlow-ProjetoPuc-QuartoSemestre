@@ -1,0 +1,225 @@
+.workspace {
+  display: grid;
+  grid-template-columns: 224px minmax(0, 1fr);
+  min-height: calc(100vh - var(--pf-header-height));
+}
+
+.executiveWorkspace {
+  --pf-header-height: 52px;
+  grid-template-columns: 184px minmax(0, 1fr);
+  min-height: calc(100vh - 52px);
+  background: var(--pf-surface);
+}
+
+.sidebar {
+  position: sticky;
+  top: var(--pf-header-height);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-self: start;
+  width: 100%;
+  height: calc(100vh - var(--pf-header-height));
+  min-height: 440px;
+  padding: 12px;
+  background: var(--pf-surface);
+  border-right: 1px solid var(--pf-border);
+}
+
+.nav {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: var(--pf-radius-sm);
+  background: transparent;
+  color: var(--pf-ink);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.link i {
+  width: 18px;
+  font-size: 16px;
+  text-align: center;
+}
+
+.link:hover {
+  background: var(--pf-surface-alt);
+}
+
+.activeLink,
+.activeLink:hover {
+  background: var(--pf-ink);
+  color: var(--pf-surface);
+}
+
+.divider {
+  height: 1px;
+  margin: 12px 0;
+  background: var(--pf-border);
+}
+
+.profile {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  padding: 14px 4px 2px;
+  border-top: 1px solid var(--pf-border);
+}
+
+.avatar {
+  display: grid;
+  flex: 0 0 40px;
+  width: 40px;
+  height: 40px;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--pf-surface-alt);
+  color: var(--pf-ink-soft);
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.profileDetails {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  line-height: 1.35;
+}
+
+.profileDetails strong,
+.profileDetails span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.profileDetails strong {
+  font-size: 14px;
+}
+
+.profileDetails span {
+  color: var(--pf-muted);
+  font-size: 12px;
+}
+
+.content {
+  min-width: 0;
+}
+
+.executiveWorkspace .sidebar {
+  padding: 8px;
+}
+
+.executiveWorkspace .nav {
+  gap: 2px;
+}
+
+.executiveWorkspace .link {
+  min-height: 34px;
+  padding: 0 10px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.executiveWorkspace .link i {
+  width: 16px;
+  font-size: 14px;
+}
+
+.executiveWorkspace .divider {
+  margin: 10px 0;
+}
+
+.executiveWorkspace .profile {
+  gap: 8px;
+  padding: 10px 2px 2px;
+}
+
+.executiveWorkspace .avatar {
+  flex-basis: 36px;
+  width: 36px;
+  height: 36px;
+}
+
+.executiveWorkspace .profileDetails strong {
+  font-size: 12px;
+}
+
+.executiveWorkspace .profileDetails span {
+  font-size: 10px;
+}
+
+@media (max-width: 720px) {
+  .workspace {
+    grid-template-columns: minmax(0, 1fr);
+    align-content: start;
+  }
+
+  .executiveWorkspace {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .sidebar {
+    position: sticky;
+    z-index: 5;
+    top: var(--pf-header-height);
+    height: auto;
+    min-height: 0;
+    padding: 8px 12px;
+    border-right: 0;
+    border-bottom: 1px solid var(--pf-border);
+  }
+
+  .executiveWorkspace .sidebar {
+    height: auto;
+    min-height: 0;
+    padding: 8px 12px;
+  }
+
+  .nav {
+    flex-direction: row;
+    gap: 4px;
+    overflow-x: auto;
+    scrollbar-width: thin;
+  }
+
+  .link {
+    /* No menu horizontal do mobile, cada link dimensiona pelo conteúdo. Sem isto,
+       o `width: 100%` da regra base faz cada link ocupar a linha toda e empurra os
+       seguintes (ex.: "Contato") para fora da área visível. */
+    width: auto;
+    flex: 0 0 auto;
+    min-height: 40px;
+    padding: 0 10px;
+    white-space: nowrap;
+  }
+
+  .divider {
+    width: 1px;
+    height: 24px;
+    flex: 0 0 1px;
+    align-self: center;
+    margin: 0 4px;
+  }
+
+  .profile {
+    display: none;
+  }
+}

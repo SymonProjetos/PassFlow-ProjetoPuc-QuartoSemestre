@@ -1,0 +1,43 @@
+{
+  "ambiente": "API e câmera simuladas; sem MongoDB",
+  "resultados": [
+    {
+      "status": 200,
+      "result": {
+        "allowed": true,
+        "ticket": {
+          "sectorId": "pista",
+          "usedAt": "2026-11-24T01:15:07.429Z"
+        }
+      }
+    },
+    {
+      "status": 200,
+      "result": {
+        "allowed": false,
+        "reason": "already_used"
+      }
+    },
+    {
+      "status": 200,
+      "result": {
+        "allowed": false,
+        "reason": "cancelled"
+      }
+    },
+    {
+      "status": 200,
+      "result": {
+        "allowed": false,
+        "reason": "wrong_event"
+      }
+    },
+    {
+      "status": 200,
+      "result": {
+        "allowed": false,
+        "reason": "not_found"
+      }
+    }
+  ]
+}

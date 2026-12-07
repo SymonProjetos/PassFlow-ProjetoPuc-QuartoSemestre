@@ -1,0 +1,111 @@
+{
+  "name": "passflow-backend",
+  "version": "0.1.0",
+  "description": "PassFlow — API Gateway e microsserviços (NestJS monorepo)",
+  "private": true,
+  "license": "UNLICENSED",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "npm run build:gateway && npm run build:identity && npm run build:catalog && npm run build:inventory && npm run build:orders && npm run build:tickets",
+    "build:gateway": "nest build api-gateway",
+    "build:identity": "nest build identity-service",
+    "build:catalog": "nest build catalog-service",
+    "build:inventory": "nest build inventory-service",
+    "build:orders": "nest build orders-service",
+    "build:tickets": "nest build tickets-service",
+    "dev": "concurrently -k -n gateway,identity,catalog,inventory,orders,tickets -c blue,green,yellow,magenta,cyan,red \"npm:start:gateway\" \"npm:start:identity\" \"npm:start:catalog\" \"npm:start:inventory\" \"npm:start:orders\" \"npm:start:tickets\"",
+    "start:gateway": "nest start api-gateway --watch",
+    "start:identity": "nest start identity-service --watch",
+    "start:catalog": "nest start catalog-service --watch",
+    "start:inventory": "nest start inventory-service --watch",
+    "start:orders": "nest start orders-service --watch",
+    "start:tickets": "nest start tickets-service --watch",
+    "docker:infra": "docker compose up -d mongo rabbitmq",
+    "docker:down": "docker compose down",
+    "lint": "eslint \"{apps,libs}/**/*.ts\"",
+    "format": "prettier --write \"{apps,libs}/**/*.ts\"",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test": "jest",
+    "test:watch": "jest --watch",
+    "test:cov": "jest --coverage",
+    "smoke": "node scripts/smoke-boot.js"
+  },
+  "dependencies": {
+    "@nestjs/axios": "^12.0.1",
+    "@nestjs/common": "^11.0.0",
+    "@nestjs/config": "^4.0.0",
+    "@nestjs/core": "^11.0.0",
+    "@nestjs/jwt": "^11.0.0",
+    "@nestjs/microservices": "^11.0.0",
+    "@nestjs/mongoose": "^11.0.0",
+    "@nestjs/platform-express": "^11.0.0",
+    "@nestjs/schedule": "^6.0.0",
+    "@nestjs/swagger": "^11.0.0",
+    "@nestjs/throttler": "^6.7.1",
+    "amqp-connection-manager": "^4.1.14",
+    "amqplib": "^0.10.5",
+    "axios": "^1.20.0",
+    "bcryptjs": "^3.0.2",
+    "class-transformer": "^0.5.1",
+    "class-validator": "^0.14.1",
+    "cookie-parser": "^1.4.7",
+    "cpf-cnpj-validator": "^2.1.2",
+    "http-proxy-middleware": "^3.0.3",
+    "mongoose": "^8.9.0",
+    "reflect-metadata": "^0.2.2",
+    "rxjs": "^7.8.1",
+    "stripe": "^22.6.2"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.17.0",
+    "@nestjs/cli": "^11.0.0",
+    "@nestjs/schematics": "^11.0.0",
+    "@nestjs/testing": "^11.0.0",
+    "@types/cookie-parser": "^1.4.10",
+    "@types/express": "^5.0.0",
+    "@types/jest": "^29.5.14",
+    "@types/node": "^22.10.0",
+    "concurrently": "^9.2.4",
+    "eslint": "^9.17.0",
+    "eslint-config-prettier": "^10.0.1",
+    "jest": "^29.7.0",
+    "prettier": "^3.4.2",
+    "ts-jest": "^29.2.5",
+    "ts-loader": "^9.5.1",
+    "ts-node": "^10.9.2",
+    "tsconfig-paths": "^4.2.0",
+    "typescript": "^5.7.2",
+    "typescript-eslint": "^8.18.0"
+  },
+  "jest": {
+    "moduleFileExtensions": [
+      "js",
+      "json",
+      "ts"
+    ],
+    "rootDir": ".",
+    "testRegex": ".*\\.spec\\.ts$",
+    "transform": {
+      "^.+\\.(t|j)s$": "ts-jest"
+    },
+    "transformIgnorePatterns": [
+      "node_modules/(?!(@nestjs/axios|axios)/)"
+    ],
+    "collectCoverageFrom": [
+      "apps/**/*.ts",
+      "libs/**/*.ts",
+      "!**/main.ts"
+    ],
+    "coverageDirectory": "./coverage",
+    "testEnvironment": "node",
+    "roots": [
+      "<rootDir>/apps/",
+      "<rootDir>/libs/"
+    ],
+    "moduleNameMapper": {
+      "^@passflow/common(|/.*)$": "<rootDir>/libs/common/src/$1"
+    }
+  }
+}

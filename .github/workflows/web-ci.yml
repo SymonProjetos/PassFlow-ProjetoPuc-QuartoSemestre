@@ -1,0 +1,29 @@
+name: Web CI
+
+on:
+  pull_request:
+    paths: ["src/frontend/**", ".github/workflows/web-ci.yml"]
+  push:
+    branches: [main]
+    paths: ["src/frontend/**", ".github/workflows/web-ci.yml"]
+
+jobs:
+  typecheck-build-and-test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: src/frontend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: src/frontend/package-lock.json
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm test -- --ci
+      # O build de produção também valida os tipos das rotas geradas pelo Next.
+      - run: npm run build
+        env:
+          NEXT_PUBLIC_API_URL: http://localhost:3000/api/v1

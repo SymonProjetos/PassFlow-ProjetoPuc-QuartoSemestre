@@ -1,0 +1,16 @@
+.footer {
+  margin: 20px 0 0;
+  font-size: 14px;
+  color: var(--pf-muted);
+  text-align: center;
+}
+
+.link {
+  font-weight: 700;
+  color: var(--pf-ink);
+  text-decoration: none;
+}
+
+.link:hover {
+  text-decoration: underline;
+}

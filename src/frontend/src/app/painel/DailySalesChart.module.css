@@ -1,0 +1,49 @@
+.wrapper {
+  overflow-x: auto;
+  padding-bottom: 4px;
+}
+
+.chart {
+  display: block;
+  width: 100%;
+  min-width: 600px;
+  height: auto;
+  overflow: visible;
+}
+
+.gridLine {
+  stroke: var(--pf-border);
+  stroke-width: 1;
+}
+
+.axisLabel {
+  fill: var(--pf-muted);
+  font-family: var(--pf-font);
+  font-size: 12px;
+}
+
+.area {
+  fill: color-mix(in srgb, var(--pf-ink) 9%, transparent);
+}
+
+.line {
+  fill: none;
+  stroke: var(--pf-ink);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 2.5;
+}
+
+.point {
+  fill: var(--pf-ink);
+  stroke: none;
+}
+
+.empty {
+  margin: 0;
+  padding: 24px;
+  color: var(--pf-muted);
+  text-align: center;
+  background: var(--pf-surface-alt);
+  border-radius: var(--pf-radius-sm);
+}

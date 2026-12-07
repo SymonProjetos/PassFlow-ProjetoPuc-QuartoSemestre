@@ -1,0 +1,120 @@
+.cardLink {
+display: block;
+  width: 100%;
+  height: 100%;
+  text-decoration: none;
+  color: inherit;
+  cursor: pointer;
+  position: relative;
+  z-index: 2;
+  pointer-events: auto;
+}
+.card {
+width: 100%;
+  height: 100%;
+  background-color: #ffffff;
+  border: 1px solid #e6ecf2;
+  border-radius: 16px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 2px 8px rgba(0, 46, 98, 0.03);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.cardLink:hover .card,
+.card:hover {
+transform: translateY(-3px);
+  box-shadow: 0 10px 20px rgba(0, 46, 98, 0.07);
+}
+
+.imagePlaceholder {
+  width: 100%;
+  height: 170px;
+  background-color: #eef2f6;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #002e62;
+  font-size: 2rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.content {
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+}
+
+.badges {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.badgePista {
+  background-color: #eef3f8;
+  color: #4a6582;
+  font-size: 0.625rem;
+  font-weight: 700;
+  padding: 3px 9px;
+  border-radius: 9999px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.title {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #002e62;
+  margin: 2px 0 4px 0;
+  line-height: 1.3;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.infoRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.8rem;
+  color: #5c728a;
+}
+
+.infoRow i {
+  font-size: 0.9rem;
+  color: #7b8fa6;
+}
+
+.price {
+  margin-top: auto;
+  padding-top: 12px;
+  border-top: 1px solid #eef2f6;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 0.8rem;
+  color: #5c728a;
+}
+
+.price strong {
+  font-size: 1rem;
+  color: #002e62;
+  font-weight: 700;
+}
+
+.button {
+  display: none;
+}

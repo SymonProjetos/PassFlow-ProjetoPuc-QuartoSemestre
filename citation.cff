@@ -1,0 +1,32 @@
+cff-version: 1.0.1
+message: Please cite this software using these metadata.
+title: Pass Flow
+authors:
+  - family-names: Rodrigues de Araújo
+    given-names: Ana Beatriz
+  - family-names: Gomes Chagas
+    given-names: Arthur
+  - family-names: Silva e Souza
+    given-names: Érico Augusto
+  - family-names: Gomes Pereira Herreira
+    given-names: Gustavo
+  - family-names: Reis Guimarães
+    given-names: Luísa Helena
+  - family-names: Silva Lima
+    given-names: Symon
+  - name-suffix: Professor
+    affiliation: PUC Minas
+    family-names: Alves de Oliveira
+    given-names: Pedro Felipe
+keywords:
+  - Pass Flow
+  - Gestão de Ingressos
+  - Aplicação Distribuída
+  - Microsserviços
+  - React Native
+  - Next.js
+  - PUC Minas
+repository-code: https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2026-2-e4-proj-infra-t5-pmv-ads-2026-2-e4-proj-infra-t5-PassFlow
+license: CC-BY-4.0
+version: 1.0.0
+date-released: 2026-11-29

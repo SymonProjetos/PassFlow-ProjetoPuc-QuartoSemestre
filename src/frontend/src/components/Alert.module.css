@@ -1,0 +1,27 @@
+.alert {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 16px;
+  padding: 12px 14px;
+  font-size: 14px;
+  border-radius: var(--pf-radius-sm);
+  border: 1px solid transparent;
+}
+
+.error {
+  color: var(--pf-danger);
+  background: var(--pf-danger-bg);
+  border-color: rgba(180, 35, 24, 0.2);
+}
+
+.success {
+  color: var(--pf-success);
+  background: var(--pf-success-bg);
+  border-color: rgba(6, 118, 71, 0.2);
+}
+
+.text {
+  margin: 0;
+  /* mensagens de validação do backend vêm uma por linha */
+  white-space: pre-line;
+}

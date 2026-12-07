@@ -1,0 +1,6 @@
+# Segredos de ambiente (nunca versionar no Git)
+.env
+.env.*
+!.env.example
+!.env.prod.example
+

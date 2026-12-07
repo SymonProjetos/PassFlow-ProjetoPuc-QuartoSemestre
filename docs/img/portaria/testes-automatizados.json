@@ -1,0 +1,218 @@
+{
+  "base": "4eaa585",
+  "execucao": "2026-11-23",
+  "build": "aprovado",
+  "ambiente": "Jest: HTTP e câmera simulados",
+  "web": {
+    "suites": 36,
+    "falhas": 0,
+    "testes": 185
+  },
+  "portaria": {
+    "resultados": [
+      {
+        "cenarios": [
+          {
+            "nome": "só permite a operação com perfil de portaria",
+            "status": "passed"
+          },
+          {
+            "nome": "mostra orientação gerencial sem validar entradas para organizer",
+            "status": "passed"
+          },
+          {
+            "nome": "mostra orientação gerencial sem validar entradas para org_admin",
+            "status": "passed"
+          },
+          {
+            "nome": "envia o código sem mudar maiúsculas e exige nova leitura explícita",
+            "status": "passed"
+          },
+          {
+            "nome": "mostra a recusa already_used mesmo com resposta HTTP de sucesso",
+            "status": "passed"
+          },
+          {
+            "nome": "mostra a recusa cancelled mesmo com resposta HTTP de sucesso",
+            "status": "passed"
+          },
+          {
+            "nome": "mostra a recusa not_found mesmo com resposta HTTP de sucesso",
+            "status": "passed"
+          },
+          {
+            "nome": "mostra a recusa wrong_event mesmo com resposta HTTP de sucesso",
+            "status": "passed"
+          },
+          {
+            "nome": "não libera nem reenvia automaticamente quando a conexão falha",
+            "status": "passed"
+          },
+          {
+            "nome": "permite recarregar os eventos após uma falha",
+            "status": "passed"
+          }
+        ],
+        "arquivo": "/__tests__/GatePage.test.tsx",
+        "status": "passed"
+      },
+      {
+        "cenarios": [
+          {
+            "nome": "integra um cabeçalho próprio com o logo oficial e a rota real, sem o menu fixo do organizador",
+            "status": "passed"
+          },
+          {
+            "nome": "mantém os atalhos gerenciais para organizer",
+            "status": "passed"
+          },
+          {
+            "nome": "mantém os atalhos gerenciais para org_admin",
+            "status": "passed"
+          },
+          {
+            "nome": "encerra a sessão pelo menu próprio",
+            "status": "passed"
+          },
+          {
+            "nome": "preserva o layout original em /painel",
+            "status": "passed"
+          },
+          {
+            "nome": "preserva o layout original em /painel/eventos",
+            "status": "passed"
+          },
+          {
+            "nome": "preserva o layout original em /painel/configuracoes",
+            "status": "passed"
+          },
+          {
+            "nome": "preserva o layout original em /painel/portaria-outro",
+            "status": "passed"
+          },
+          {
+            "nome": "redireciona o endereço antigo para a portaria atual",
+            "status": "passed"
+          }
+        ],
+        "arquivo": "/__tests__/",
+        "status": "passed"
+      },
+      {
+        "cenarios": [
+          {
+            "nome": "não pede acesso à câmera antes da ação do operador",
+            "status": "passed"
+          },
+          {
+            "nome": "permite seguir com código manual quando a permissão é negada",
+            "status": "passed"
+          },
+          {
+            "nome": "libera a câmera ao sair da tela",
+            "status": "passed"
+          },
+          {
+            "nome": "desativa a captura e remove a orientação de leitura ao desligar a câmera",
+            "status": "passed"
+          },
+          {
+            "nome": "libera uma permissão que termina de abrir depois da desmontagem",
+            "status": "passed"
+          }
+        ],
+        "arquivo": "/__tests__/QrCamera.test.tsx",
+        "status": "passed"
+      },
+      {
+        "cenarios": [
+          {
+            "nome": "extrai os eventos do contrato paginado real e preserva os setores",
+            "status": "passed"
+          },
+          {
+            "nome": "carrega também os eventos posteriores à primeira página",
+            "status": "passed"
+          },
+          {
+            "nome": "aceita catálogo sem eventos",
+            "status": "passed"
+          },
+          {
+            "nome": "não entrega uma lista parcial quando uma página falha",
+            "status": "passed"
+          },
+          {
+            "nome": "recusa um contrato inválido ou uma página incompleta",
+            "status": "passed"
+          },
+          {
+            "nome": "recusa um contrato inválido ou uma página incompleta",
+            "status": "passed"
+          },
+          {
+            "nome": "recusa um contrato inválido ou uma página incompleta",
+            "status": "passed"
+          },
+          {
+            "nome": "recusa um contrato inválido ou uma página incompleta",
+            "status": "passed"
+          }
+        ],
+        "arquivo": "/__tests__/gate-events.api.test.ts",
+        "status": "passed"
+      },
+      {
+        "cenarios": [
+          {
+            "nome": "tem marca, identificação e retorno para a própria portaria",
+            "status": "passed"
+          },
+          {
+            "nome": "renderiza apenas o cabeçalho próprio em /painel/portaria",
+            "status": "passed"
+          },
+          {
+            "nome": "renderiza apenas o cabeçalho próprio em /painel/portaria/scanner",
+            "status": "passed"
+          },
+          {
+            "nome": "preserva o cabeçalho original em /login",
+            "status": "passed"
+          },
+          {
+            "nome": "preserva o cabeçalho original em /minha-conta",
+            "status": "passed"
+          },
+          {
+            "nome": "preserva o cabeçalho original em /painel",
+            "status": "passed"
+          },
+          {
+            "nome": "preserva o cabeçalho original em /carteira",
+            "status": "passed"
+          },
+          {
+            "nome": "preserva o cabeçalho original em /portaria-outro",
+            "status": "passed"
+          }
+        ],
+        "arquivo": "/__tests__/",
+        "status": "passed"
+      },
+      {
+        "cenarios": [
+          {
+            "nome": "carrega um evento usando o contrato paginado real do catálogo",
+            "status": "passed"
+          }
+        ],
+        "arquivo": "/__tests__/catalog-contract.test.tsx",
+        "status": "passed"
+      }
+    ],
+    "suites": 6,
+    "testes": 41
+  },
+  "typecheck": "aprovado"
+}

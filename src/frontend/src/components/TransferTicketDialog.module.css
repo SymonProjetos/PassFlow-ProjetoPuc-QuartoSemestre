@@ -1,0 +1,128 @@
+.dialog {
+  width: 100%;
+  max-width: min(520px, calc(100vw - 32px));
+  margin: auto;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: var(--pf-ink);
+}
+
+.dialog::backdrop {
+  background: color-mix(in srgb, var(--pf-ink) 52%, transparent);
+}
+
+.panel {
+  display: grid;
+  gap: 16px;
+  padding: clamp(20px, 4vw, 28px);
+  background: var(--pf-surface);
+  border: 1px solid var(--pf-border);
+  border-radius: var(--pf-radius-lg);
+  box-shadow: var(--pf-shadow-card);
+}
+
+.header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.title {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--pf-ink);
+}
+
+.subtitle {
+  margin: 4px 0 0;
+  font-size: 14px;
+  color: var(--pf-muted);
+}
+
+.closeButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 1px solid var(--pf-border);
+  border-radius: var(--pf-radius-sm);
+  background: var(--pf-surface);
+  color: var(--pf-muted);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.closeButton:hover:not(:disabled) {
+  background: var(--pf-surface-alt);
+  color: var(--pf-ink);
+}
+
+.closeButton:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.ticketSummary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  padding: 12px 14px;
+  border-radius: var(--pf-radius-md);
+  background: var(--pf-accent-soft);
+  border: 1px solid var(--pf-accent);
+  font-size: 13px;
+  color: var(--pf-ink);
+}
+
+.warningBox {
+  display: grid;
+  gap: 8px;
+  padding: 14px 16px;
+  border-radius: var(--pf-radius-md);
+  background: var(--pf-danger-bg);
+  border: 1px solid var(--pf-danger);
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--pf-danger);
+}
+
+.warningTitle {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.warningList {
+  margin: 0;
+  padding-left: 18px;
+  display: grid;
+  gap: 4px;
+}
+
+.form {
+  display: grid;
+  gap: 4px;
+}
+
+.actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+@media (max-width: 480px) {
+  .actions {
+    grid-template-columns: 1fr;
+  }
+}
+

@@ -1,0 +1,212 @@
+# Deploy em Produção (VPS / Oracle Cloud) com isolamento de rede.
+# Suporta acesso direto por IP (http://<IP>) ou com HTTPS automático (<IP>.sslip.io).
+#
+# Como usar na VPS (dentro da pasta src/):
+#   1. cp .env.prod.example .env.prod && chmod 600 .env.prod
+#   2. Edite .env.prod com o IP da VPS e senhas geradas via `openssl rand -hex 24`
+#   3. docker compose -f docker-compose.prod.yml --env-file .env.prod up -d --build
+
+x-service-env: &service-env
+  NODE_ENV: production
+  MONGO_URI: mongodb://${MONGO_ROOT_USER}:${MONGO_ROOT_PASSWORD}@mongo:27017/?authSource=admin
+  RABBITMQ_URL: amqp://${RABBITMQ_USER}:${RABBITMQ_PASSWORD}@rabbitmq:5672
+  JWT_SECRET: ${JWT_SECRET}
+  JWT_EXPIRES_IN_SECONDS: ${JWT_EXPIRES_IN_SECONDS:-3600}
+  SESSION_COOKIE_NAME: ${SESSION_COOKIE_NAME:-passflow_session}
+  SESSION_COOKIE_SAMESITE: ${SESSION_COOKIE_SAMESITE:-lax}
+  SESSION_COOKIE_SECURE: ${SESSION_COOKIE_SECURE:-false}
+
+x-service-deps: &service-deps
+  mongo:
+    condition: service_healthy
+  rabbitmq:
+    condition: service_healthy
+
+services:
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    environment:
+      CADDY_ADDRESS: ${CADDY_ADDRESS:-:80}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+      - caddy-config:/config
+    networks:
+      - edge_net
+    depends_on:
+      - frontend
+      - api-gateway
+
+  frontend:
+    build:
+      context: ./frontend
+      args:
+        NEXT_PUBLIC_API_URL: ${PUBLIC_URL}/api/v1
+    restart: unless-stopped
+    networks:
+      - edge_net
+    depends_on:
+      - api-gateway
+
+  api-gateway:
+    build:
+      context: ./backend
+      args:
+        APP: api-gateway
+    restart: unless-stopped
+    environment:
+      NODE_ENV: production
+      JWT_SECRET: ${JWT_SECRET}
+      GATEWAY_PORT: 3000
+      CORS_ORIGINS: ${PUBLIC_URL}
+      SESSION_COOKIE_NAME: ${SESSION_COOKIE_NAME:-passflow_session}
+      SESSION_COOKIE_SAMESITE: ${SESSION_COOKIE_SAMESITE:-lax}
+      SESSION_COOKIE_SECURE: ${SESSION_COOKIE_SECURE:-false}
+      IDENTITY_SERVICE_URL: http://identity-service:3001
+      CATALOG_SERVICE_URL: http://catalog-service:3002
+      INVENTORY_SERVICE_URL: http://inventory-service:3003
+      ORDERS_SERVICE_URL: http://orders-service:3004
+      TICKETS_SERVICE_URL: http://tickets-service:3005
+    networks:
+      - edge_net
+      - backend_net
+    depends_on:
+      - identity-service
+      - catalog-service
+      - inventory-service
+      - orders-service
+      - tickets-service
+
+  identity-service:
+    build:
+      context: ./backend
+      args:
+        APP: identity-service
+    restart: unless-stopped
+    environment:
+      <<: *service-env
+      IDENTITY_PORT: 3001
+      PASSWORD_RESET_URL: ${PUBLIC_URL}/reset-password
+      EMAILJS_SERVICE_ID: ${EMAILJS_SERVICE_ID:-}
+      EMAILJS_TEMPLATE_ID: ${EMAILJS_TEMPLATE_ID:-}
+      EMAILJS_PUBLIC_KEY: ${EMAILJS_PUBLIC_KEY:-}
+      EMAILJS_PRIVATE_KEY: ${EMAILJS_PRIVATE_KEY:-}
+    networks:
+      - backend_net
+      - data_net
+    depends_on: *service-deps
+
+  catalog-service:
+    build:
+      context: ./backend
+      args:
+        APP: catalog-service
+    restart: unless-stopped
+    environment:
+      <<: *service-env
+      CATALOG_PORT: 3002
+    networks:
+      - backend_net
+      - data_net
+    depends_on: *service-deps
+
+  inventory-service:
+    build:
+      context: ./backend
+      args:
+        APP: inventory-service
+    restart: unless-stopped
+    environment:
+      <<: *service-env
+      INVENTORY_PORT: 3003
+      CATALOG_SERVICE_URL: http://catalog-service:3002
+      RESERVATION_TTL_SECONDS: ${RESERVATION_TTL_SECONDS:-2100}
+    networks:
+      - backend_net
+      - data_net
+    depends_on: *service-deps
+
+  orders-service:
+    build:
+      context: ./backend
+      args:
+        APP: orders-service
+    restart: unless-stopped
+    environment:
+      <<: *service-env
+      ORDERS_PORT: 3004
+      CATALOG_SERVICE_URL: http://catalog-service:3002
+      INVENTORY_SERVICE_URL: http://inventory-service:3003
+      TICKETS_SERVICE_URL: http://tickets-service:3005
+      PAYMENT_PROVIDER: ${PAYMENT_PROVIDER:-stripe}
+      STRIPE_SECRET_KEY: ${STRIPE_SECRET_KEY:-}
+      STRIPE_WEBHOOK_SECRET: ${STRIPE_WEBHOOK_SECRET:-}
+      PAYMENT_SUCCESS_URL: ${PUBLIC_URL}/payment/success
+      PAYMENT_CANCEL_URL: ${PUBLIC_URL}/payment/cancel
+    networks:
+      - backend_net
+      - data_net
+    depends_on: *service-deps
+
+  tickets-service:
+    build:
+      context: ./backend
+      args:
+        APP: tickets-service
+    restart: unless-stopped
+    environment:
+      <<: *service-env
+      TICKETS_PORT: 3005
+      CATALOG_SERVICE_URL: http://catalog-service:3002
+      IDENTITY_SERVICE_URL: http://identity-service:3001
+    networks:
+      - backend_net
+      - data_net
+    depends_on: *service-deps
+
+  mongo:
+    image: mongo:7
+    restart: unless-stopped
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: ${MONGO_ROOT_USER}
+      MONGO_INITDB_ROOT_PASSWORD: ${MONGO_ROOT_PASSWORD}
+    volumes:
+      - mongo-data:/data/db
+    networks:
+      - data_net
+    healthcheck:
+      test: ["CMD", "mongosh", "-u", "${MONGO_ROOT_USER}", "-p", "${MONGO_ROOT_PASSWORD}", "--authenticationDatabase", "admin", "--quiet", "--eval", "db.adminCommand('ping')"]
+      interval: 10s
+      retries: 10
+
+  rabbitmq:
+    image: rabbitmq:3.13-alpine
+    restart: unless-stopped
+    environment:
+      RABBITMQ_DEFAULT_USER: ${RABBITMQ_USER}
+      RABBITMQ_DEFAULT_PASS: ${RABBITMQ_PASSWORD}
+    volumes:
+      - rabbitmq-data:/var/lib/rabbitmq
+    networks:
+      - data_net
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "ping"]
+      interval: 10s
+      retries: 10
+
+networks:
+  edge_net:
+  backend_net:
+  data_net:
+    internal: true
+
+volumes:
+  mongo-data:
+  rabbitmq-data:
+  caddy-data:
+  caddy-config:

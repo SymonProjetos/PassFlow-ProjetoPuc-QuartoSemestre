@@ -1,0 +1,544 @@
+.page {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: clamp(24px, 4vw, 44px) clamp(16px, 4vw, 32px) 72px;
+}
+
+.header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px 24px;
+  margin-bottom: 24px;
+}
+
+.heading {
+  margin: 0 0 4px;
+  font-size: clamp(24px, 3vw, 28px);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--pf-ink);
+  line-height: 1.25;
+}
+
+.lead {
+  margin: 0;
+  font-size: 13px;
+  color: var(--pf-muted);
+  line-height: 1.45;
+}
+
+.headerControls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.segmentedControl {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px;
+  border: 1px solid var(--pf-border);
+  border-radius: 10px;
+  background: var(--pf-surface-alt);
+}
+
+.segmentButton {
+  padding: 7px 18px;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--pf-muted);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.15s, color 0.15s;
+}
+
+.segmentButton:hover:not(.segmentActive) {
+  color: var(--pf-ink);
+}
+
+.segmentActive {
+  background: var(--pf-ink);
+  color: var(--pf-surface);
+}
+
+.ordersTabButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 38px;
+  padding: 0 14px;
+  border: 1px solid var(--pf-border);
+  border-radius: 10px;
+  background: var(--pf-surface);
+  color: var(--pf-ink-soft);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.15s, border-color 0.15s, color 0.15s;
+}
+
+.ordersTabButton:hover:not(.ordersTabActive) {
+  border-color: var(--pf-ink);
+  color: var(--pf-ink);
+}
+
+.ordersTabActive {
+  background: var(--pf-ink);
+  border-color: var(--pf-ink);
+  color: var(--pf-surface);
+}
+
+.alertBox {
+  margin-bottom: 20px;
+}
+
+.ticketList {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.ticketCard {
+  display: grid;
+  grid-template-columns: 200px minmax(0, 1fr);
+  border: 1px solid var(--pf-border);
+  border-radius: 14px;
+  background: var(--pf-surface);
+  box-shadow: var(--pf-shadow-card);
+  overflow: hidden;
+}
+
+.dateStub {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 24px 16px;
+  background: color-mix(in srgb, var(--pf-surface-alt) 55%, var(--pf-surface));
+  border-right: 1px solid var(--pf-border);
+  text-align: center;
+}
+
+.stubMonth {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--pf-accent-strong);
+}
+
+.stubDay {
+  font-size: 38px;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: var(--pf-ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.stubYear {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--pf-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.stubTime {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--pf-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.cardBody {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 22px 24px;
+  min-width: 0;
+}
+
+.cardHeader {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.eventTitle {
+  margin: 0;
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--pf-ink);
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+
+.venueRow {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  font-size: 13px;
+  color: var(--pf-muted);
+  line-height: 1.4;
+}
+
+.venueRow i {
+  font-size: 12px;
+  flex-shrink: 0;
+}
+
+.detailsBox {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--pf-border);
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--pf-surface-alt) 55%, var(--pf-surface));
+  overflow: hidden;
+}
+
+.detailRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 10px 14px;
+  font-size: 12px;
+}
+
+.detailRow + .detailRow {
+  border-top: 1px solid var(--pf-border);
+}
+
+.detailLabel {
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--pf-muted);
+}
+
+.detailValue {
+  font-weight: 700;
+  color: var(--pf-ink);
+  text-align: right;
+}
+
+.actionsRow {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.qrButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 42px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--pf-accent);
+  color: var(--pf-accent-contrast);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.15s;
+}
+
+.qrButton:hover {
+  background: var(--pf-accent-strong);
+}
+
+.transferButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 42px;
+  padding: 0 16px;
+  border: 1.5px solid var(--pf-ink);
+  border-radius: 8px;
+  background: var(--pf-surface);
+  color: var(--pf-ink);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.15s;
+}
+
+.transferButton:hover {
+  background: var(--pf-surface-alt);
+}
+
+.unavailableButton {
+  width: 100%;
+  height: 42px;
+  padding: 0 16px;
+  border: 1px solid var(--pf-border);
+  border-radius: 8px;
+  background: var(--pf-surface);
+  color: var(--pf-muted);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: not-allowed;
+}
+
+.ticketCardPast .stubMonth,
+.ticketCardPast .stubDay,
+.ticketCardPast .eventTitle,
+.ticketCardPast .detailValue {
+  color: var(--pf-muted);
+}
+
+/* Badges de Status (Pedidos) */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+
+.badgeValid {
+  background: var(--pf-accent-soft);
+  color: var(--pf-ink);
+  border: 1px solid var(--pf-accent);
+}
+
+.badgeUsed {
+  background: var(--pf-surface-alt);
+  color: var(--pf-muted);
+  border: 1px solid var(--pf-border);
+}
+
+.badgeCancelled {
+  background: var(--pf-danger-bg);
+  color: var(--pf-danger);
+  border: 1px solid color-mix(in srgb, var(--pf-danger) 25%, transparent);
+}
+
+.badgePending {
+  background: var(--pf-accent-soft);
+  color: var(--pf-ink);
+  border: 1px solid var(--pf-accent);
+}
+
+/* Aba de Histórico de Pedidos */
+.orderCard {
+  background: var(--pf-surface);
+  border: 1px solid var(--pf-border);
+  border-radius: var(--pf-radius-lg);
+  box-shadow: var(--pf-shadow-card);
+  padding: 24px;
+  margin-bottom: 20px;
+}
+
+.orderHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 16px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--pf-border);
+}
+
+.orderId {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--pf-ink);
+}
+
+.orderDate {
+  font-size: 13px;
+  color: var(--pf-muted);
+  margin-top: 2px;
+}
+
+.orderItemsList {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.orderItemRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 12px 14px;
+  background: var(--pf-surface-alt);
+  border-radius: var(--pf-radius-sm);
+  border: 1px solid var(--pf-border);
+}
+
+.orderItemEvent {
+  margin: 0 0 2px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--pf-ink);
+}
+
+.orderItemDetails {
+  margin: 0;
+  font-size: 12px;
+  color: var(--pf-muted);
+}
+
+.orderItemSubtotal {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--pf-ink);
+  white-space: nowrap;
+}
+
+.orderBody {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  padding-top: 14px;
+  border-top: 1px solid var(--pf-border);
+}
+
+.orderSummaryText {
+  font-size: 13px;
+  color: var(--pf-muted);
+}
+
+.orderTotal {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--pf-ink);
+  margin-top: 2px;
+}
+
+.refundedNote {
+  margin: 8px 0 0;
+  font-size: 13px;
+  color: var(--pf-muted);
+}
+
+/* Empty States */
+.emptyState {
+  text-align: center;
+  padding: 56px 24px;
+  background: var(--pf-surface);
+  border: 1px dashed var(--pf-border);
+  border-radius: var(--pf-radius-lg);
+}
+
+.emptyIcon {
+  font-size: 48px;
+  color: var(--pf-muted);
+  margin-bottom: 16px;
+  display: inline-block;
+}
+
+.emptyTitle {
+  margin: 0 0 6px;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--pf-ink);
+}
+
+.emptyText {
+  margin: 0 0 20px;
+  font-size: 14px;
+  color: var(--pf-muted);
+}
+
+.emptyAction {
+  display: flex;
+  justify-content: center;
+}
+
+@media (max-width: 680px) {
+  .header {
+    align-items: flex-start;
+  }
+
+  .ticketCard {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .dateStub {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    gap: 8px 12px;
+    padding: 14px 18px;
+    border-right: 0;
+    border-bottom: 1px solid var(--pf-border);
+    text-align: left;
+  }
+
+  .stubDay {
+    font-size: 24px;
+  }
+
+  .stubTime {
+    margin-top: 0;
+    margin-left: auto;
+  }
+
+  .cardBody {
+    padding: 18px;
+  }
+}
+
+@media (max-width: 480px) {
+  .actionsRow {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .headerControls {
+    width: 100%;
+  }
+
+  .segmentedControl {
+    flex: 1;
+  }
+
+  .segmentButton {
+    flex: 1;
+    text-align: center;
+  }
+
+  .orderBody {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .orderItemRow {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+}

@@ -1,0 +1,32 @@
+.options {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 4px 0 20px;
+  font-size: 14px;
+}
+
+.remember {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--pf-ink);
+  cursor: pointer;
+}
+
+.remember input {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--pf-ink);
+}
+
+.forgot {
+  color: var(--pf-muted);
+  text-decoration: none;
+}
+
+.forgot:hover {
+  color: var(--pf-ink);
+  text-decoration: underline;
+}

@@ -1,0 +1,331 @@
+.header {
+  width: 100%;
+  height: var(--pf-header-height);
+  background-color: var(--pf-surface);
+  border-bottom: 1px solid var(--pf-border);
+  box-shadow: var(--pf-shadow-card);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 24px;
+  position: sticky;
+  top: 0;
+  z-index: 50;
+}
+
+@media (min-width: 1024px) {
+  .header {
+    padding: 0 48px;
+  }
+}
+
+.leftSection {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.rightSection {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.navLinks {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+}
+
+.navLink {
+  font-size: 0.9375rem;
+  font-weight: 700;
+  color: var(--pf-ink);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.navLink:hover {
+  color: var(--pf-muted);
+}
+
+.navLinkActive {
+  color: var(--pf-ink);
+  text-decoration: underline;
+  text-underline-offset: 6px;
+}
+
+.stateSelector {
+  position: relative;
+  display: none;
+}
+
+@media (min-width: 768px) {
+  .stateSelector {
+    display: block;
+  }
+}
+
+.stateBtn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.875rem;
+  font-weight: 400;
+  color: var(--pf-ink-soft);
+  background-color: var(--pf-surface);
+  border: 1px solid var(--pf-border);
+  border-radius: var(--pf-radius-md);
+  padding: 8px 14px;
+  cursor: pointer;
+  transition: border-color 0.2s, background-color 0.2s;
+}
+
+.stateBtn:hover {
+  border-color: var(--pf-placeholder);
+  background-color: var(--pf-surface-alt);
+}
+
+.dropdown {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  margin-top: 8px;
+  width: 330px;
+  background-color: var(--pf-surface, #ffffff);
+  border: 1px solid var(--pf-border);
+  border-radius: 16px;
+  box-shadow: 0 16px 32px rgba(0, 46, 98, 0.16);
+  padding: 12px;
+  z-index: 90;
+  font-family: Inter, system-ui, -apple-system, sans-serif;
+}
+
+.allCitiesCard {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid transparent;
+  background-color: transparent;
+  cursor: pointer;
+  text-align: left;
+  transition: all 0.2s ease;
+  margin-bottom: 6px;
+}
+
+.allCitiesCard:hover {
+  background-color: #F8FAFC;
+}
+
+.locationListScroll {
+  max-height: 240px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-right: 2px;
+}
+
+.locationRowCard {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid transparent;
+  background-color: transparent;
+  cursor: pointer;
+  text-align: left;
+  transition: all 0.2s ease;
+}
+
+.locationRowCard:hover {
+  background-color: #F8FAFC;
+}
+
+.selectedGreenCard {
+  background-color: #EEFBD6 !important;
+  border-color: #BCE47A !important;
+}
+
+.locationCardLeft {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.locationIconCircle {
+  width: 38px;
+  height: 38px;
+  border-radius: 9999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+  flex-shrink: 0;
+  transition: all 0.2s ease;
+}
+
+.locationIconActive {
+  background-color: #002E62;
+  color: #99C83A;
+  opacity: 1;
+}
+
+.locationIconInactive {
+  background-color: #E6ECF2;
+  color: #94A3B8;
+  opacity: 0.75;
+}
+
+.locationTexts {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.locationTitle {
+  font-size: 0.9375rem;
+  font-weight: 700;
+  color: #002E62;
+  line-height: 1.33;
+}
+
+.locationSubtitle {
+  font-size: 0.75rem;
+  font-weight: 400;
+  color: rgba(0, 46, 98, 0.65);
+  line-height: 1.44;
+}
+
+.selectedGreenCheck {
+  width: 26px;
+  height: 26px;
+  border-radius: 9999px;
+  background-color: #5C9900;
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.85rem;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.userMenuContainer {
+  position: relative;
+}
+
+.userMenuBtn {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: transparent;
+  border: none;
+  padding: 4px 8px;
+  border-radius: var(--pf-radius-sm);
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.userMenuBtn:hover {
+  background-color: var(--pf-surface-alt);
+}
+
+.avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  object-fit: cover;
+  background-color: var(--pf-border);
+}
+
+.userInfo {
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+  line-height: 1.2;
+}
+
+.userName {
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: var(--pf-ink);
+}
+
+.userEmail {
+  font-size: 0.75rem;
+  color: var(--pf-muted);
+}
+
+.userDropdown {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  margin-top: 8px;
+  width: 210px;
+  background-color: var(--pf-surface);
+  border: 1px solid var(--pf-border);
+  border-radius: var(--pf-radius-md);
+  box-shadow: var(--pf-shadow-card);
+  overflow: hidden;
+  padding: 6px 0;
+  z-index: 50;
+}
+
+.userMenuItem {
+  width: 100%;
+  padding: 10px 16px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--pf-ink-soft);
+  background: transparent;
+  border: none;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.userMenuItem:hover {
+  background-color: var(--pf-surface-alt);
+  color: var(--pf-ink);
+}
+
+.userMenuItemDanger {
+  color: var(--pf-danger);
+  border-top: 1px solid var(--pf-border);
+}
+
+.userMenuItemDanger:hover {
+  background-color: var(--pf-danger-bg);
+  color: var(--pf-danger);
+}
+
+.loginBtn {
+  background-color: var(--pf-ink);
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 0.875rem;
+  padding: 8px 20px;
+  border-radius: 9999px;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: opacity 0.2s;
+}
+
+.loginBtn:hover {
+  opacity: 0.9;
+}
